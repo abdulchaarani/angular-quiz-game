@@ -1,5 +1,22 @@
 <app-chat></app-chat>
 <div id="main-container">
+    <div class="qrcodeImage top-left" *ngIf="this.isHost" (click)="this.openQRCodeDialog()">
+        <qrcode
+            [qrdata]="qrCodeLink"
+            [allowEmptyString]="true"
+            [cssClass]="'center'"
+            [colorDark]="'#000000ff'"
+            [colorLight]="'#ffffffff'"
+            [elementType]="'img'"
+            [errorCorrectionLevel]="'M'"
+            [margin]="4"
+            [scale]="1"
+            [title]="'Code QR de la salle'"
+            [width]="200"
+        ></qrcode>
+        <i class="magnify-icon material-icons">search</i>
+    </div>
+
     <button mat-raised-button id="exit-button" routerLink="/home" (click)="quitGame()">
         <p>QUITTER</p>
         <i class="material-icons">logout</i>

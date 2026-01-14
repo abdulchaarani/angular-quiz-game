@@ -2,23 +2,32 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { HttpClientModule } from '@angular/common/http';
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MAT_TOOLTIP_DEFAULT_OPTIONS } from '@angular/material/tooltip';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { QuestionCreationFormComponent } from '@app/components/question-creation-form/question-creation-form.component';
 import { AppRoutingModule } from '@app/modules/app-routing.module';
 import { AppMaterialModule } from '@app/modules/material.module';
 import { AppComponent } from '@app/pages/app/app.component';
+import { QRCodeModule } from 'angularx-qrcode';
+import { AlertComponent } from './components/alert/alert.component';
 import { ChatComponent } from './components/chat/chat.component';
 import { DialogAdminPasswordComponent } from './components/dialog-admin-password/dialog-admin-password.component';
 import { DialogConfirmComponent } from './components/dialog-confirm/dialog-confirm.component';
 import { DialogTextInputComponent } from './components/dialog-text-input/dialog-text-input.component';
 import { GameListItemComponent } from './components/game-list-item/game-list-item.component';
 import { HistogramComponent } from './components/histogram/histogram.component';
+import { LongAnswerAreaComponent } from './components/long-answer-area/long-answer-area.component';
+import { LongAnswerHistogramComponent } from './components/long-answer-histogram/long-answer-histogram.component';
+import { MultipleChoiceAreaComponent } from './components/multiple-choice-area/multiple-choice-area.component';
 import { PlayersListComponent } from './components/players-list/players-list.component';
+import { PulseLoaderComponent } from './components/pulse-loader/pulse-loader.component';
 import { QuestionAreaComponent } from './components/question-area/question-area.component';
 import { QuestionListItemComponent } from './components/question-list-item/question-list-item.component';
 import { ShortQuestionComponent } from './components/short-question/short-question.component';
 import { SidebarComponent } from './components/sidebar/sidebar.component';
+import { tooltipOptions } from './constants/tooltip-options';
+import { DialogQrComponent } from './dialog-qr/dialog-qr.component';
 import { ClickStopPropagationDirective } from './directives/click-stop-propagation.directive';
 import { AdminPageComponent } from './pages/admin-page/admin-main-page/admin-page.component';
 import { AdminQuestionBankComponent } from './pages/admin-page/admin-question-bank/admin-question-bank.component';
@@ -28,18 +37,12 @@ import { MatchCreationPageComponent } from './pages/match-creation-page/match-cr
 import { ResultsPageComponent } from './pages/results-page/results-page.component';
 import { WaitPageComponent } from './pages/wait-page/wait-page.component';
 import { FilterByQuestionTypePipe } from './pipes/filter-by-question-type.pipe';
+import { SortAnswersPipe } from './pipes/sort-answers.pipe';
 import { SortByLastModificationPipe } from './pipes/sort-by-last-modification.pipe';
 import { SortByScorePipe } from './pipes/sort-by-score.pipe';
 import { SortHistoryPipe } from './pipes/sort-history.pipe';
 import { SortPlayersPipe } from './pipes/sort-players.pipe';
-import { MultipleChoiceAreaComponent } from './components/multiple-choice-area/multiple-choice-area.component';
-import { LongAnswerAreaComponent } from './components/long-answer-area/long-answer-area.component';
-import { SortAnswersPipe } from './pipes/sort-answers.pipe';
-import { LongAnswerHistogramComponent } from './components/long-answer-histogram/long-answer-histogram.component';
-import { MAT_TOOLTIP_DEFAULT_OPTIONS } from '@angular/material/tooltip';
-import { tooltipOptions } from './constants/tooltip-options';
-import { PulseLoaderComponent } from './components/pulse-loader/pulse-loader.component';
-import { AlertComponent } from './components/alert/alert.component';
+
 /**
  * Main module that is used in main.ts.
  * All automatically generated components will appear in this module.
@@ -80,6 +83,7 @@ import { AlertComponent } from './components/alert/alert.component';
         FilterByQuestionTypePipe,
         PulseLoaderComponent,
         AlertComponent,
+        DialogQrComponent,
     ],
     imports: [
         AppMaterialModule,
@@ -90,6 +94,7 @@ import { AlertComponent } from './components/alert/alert.component';
         HttpClientModule,
         DragDropModule,
         ReactiveFormsModule,
+        QRCodeModule,
     ],
     schemas: [CUSTOM_ELEMENTS_SCHEMA],
     providers: [{ provide: MAT_TOOLTIP_DEFAULT_OPTIONS, useValue: tooltipOptions }],

@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute } from '@angular/router';
 import { DialogAdminPasswordComponent } from '@app/components/dialog-admin-password/dialog-admin-password.component';
 import { DialogTextInputComponent } from '@app/components/dialog-text-input/dialog-text-input.component';
 import { AdminLoginService } from '@app/services/admin-login/admin-login.service';
@@ -13,6 +14,7 @@ import { NotificationService } from '@app/services/notification/notification.ser
     styleUrls: ['./home-page.component.scss'],
 })
 export class HomePageComponent {
+    roomCode: string;
     password: string;
     input: string;
     // Services are required to decouple logic
@@ -22,7 +24,16 @@ export class HomePageComponent {
         private readonly adminLoginService: AdminLoginService,
         private readonly joinMatchService: JoinMatchService,
         private readonly notificationService: NotificationService,
+        private readonly activatedRoute: ActivatedRoute,
     ) {}
+
+    ngAfterViewInit(): void {
+        const queryParams = this.activatedRoute.snapshot.queryParams;
+        if (queryParams?.code) {
+            this.roomCode = queryParams.code;
+            this.submitCode(this.roomCode);
+        }
+    }
 
     openAdminDialog(): void {
         const dialogRef = this.dialog.open(DialogAdminPasswordComponent, {
@@ -59,6 +70,7 @@ export class HomePageComponent {
         this.joinMatchService.validateMatchRoomCode(roomCode).subscribe({
             next: () => {
                 this.joinMatchService.matchRoomCode = roomCode;
+                this.roomCode = roomCode;
                 this.openUsernameDialog();
             },
             error: (error: HttpErrorResponse) => {

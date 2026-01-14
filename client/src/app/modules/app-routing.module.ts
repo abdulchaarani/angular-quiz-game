@@ -40,6 +40,7 @@ const routes: Routes = [
     { path: 'match-room', canActivate: [matchLoginGuard], canDeactivate: [returnGuard], component: WaitPageComponent },
     { path: 'play-match', canActivate: [matchLoginGuard], canDeactivate: [returnGuard], component: QuestionAreaComponent },
     { path: 'results', canActivate: [matchLoginGuard], component: ResultsPageComponent },
+    { path: 'qr-login', component: HomePageComponent },
 ];
 
 @NgModule({

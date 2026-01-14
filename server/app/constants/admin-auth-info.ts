@@ -1,1 +1,1 @@
-export const ADMIN_PASSWORD = 'log2990-305';
+export const ADMIN_PASSWORD = '##admin';

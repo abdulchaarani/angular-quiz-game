@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { WarningMessage } from '@app/constants/feedback-messages';
 import { MatchContext } from '@app/constants/states';
+import { DialogQrComponent } from '@app/dialog-qr/dialog-qr.component';
 import { CanDeactivateType } from '@app/interfaces/can-component-deactivate';
 import { MatchRoomService } from '@app/services/match-room/match-room.service';
 import { MatchService } from '@app/services/match/match.service';
@@ -10,6 +12,7 @@ import { MatchContextService } from '@app/services/question-context/question-con
 import { TimeService } from '@app/services/time/time.service';
 import { HOST_USERNAME } from '@common/constants/match-constants';
 import { Subject } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Component({
     selector: 'app-wait-page',
@@ -19,7 +22,7 @@ import { Subject } from 'rxjs';
 export class WaitPageComponent implements OnInit {
     isLocked: boolean;
     isHostPlaying: boolean;
-
+    qrCodeLink: string;
     // permit more class parameters to decouple services
     // eslint-disable-next-line max-params
     constructor(
@@ -29,7 +32,10 @@ export class WaitPageComponent implements OnInit {
         public matchService: MatchService,
         private readonly matchContextService: MatchContextService,
         private readonly notificationService: NotificationService,
-    ) {}
+        private readonly dialog: MatDialog,
+    ) {
+        this.qrCodeLink = `${environment.hostUrl}:${environment.hostPort}/#/qr-login?code=${this.matchRoomService.getRoomCode()}`;
+    }
 
     get time() {
         return this.timeService.time;
@@ -87,6 +93,10 @@ export class WaitPageComponent implements OnInit {
 
     quitGame() {
         this.router.navigateByUrl('/home');
+    }
+
+    openQRCodeDialog(): void {
+        this.dialog.open(DialogQrComponent);
     }
 
     private resetWaitPage() {

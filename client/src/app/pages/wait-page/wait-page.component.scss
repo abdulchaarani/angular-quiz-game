@@ -76,3 +76,46 @@
     display: flex;
     gap: 1rem;
 }
+
+.qrcodeImage {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.qrcodeImage:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.qrcodeImage.top-left {
+    position: absolute;
+    top: 2vh;
+    left: 2vw;
+    z-index: 1000;
+}
+
+.qrcodeImage .magnify-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    padding: 4px;
+    z-index: 1;
+    color: #000;
+}
+
+.qrcodeImage:hover .magnify-icon {
+    opacity: 1;
+}
+
+@media screen and (max-width: 576px) {
+    .qrcodeImage.top-left {
+        display: none;
+    }
+}

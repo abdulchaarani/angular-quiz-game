@@ -21,18 +21,19 @@
 }
 
 button.answer.selected {
-    background-color: #bebebe;
+    // background-color: #bebebe;
     color: white;
-    transform: scale(0.96);
+    transform: scale(0.9);
+    filter: brightness(65%);
 }
 
 .answer.correct {
-    background-color: #4caf50;
+    background-color: #4caf50 !important;
     color: white;
 }
 
 .answer.incorrect {
-    background-color: #f44336;
+    background-color: #f44336 !important;
     color: white;
 }
 
@@ -42,4 +43,102 @@ button.answer.selected {
     top: 40vh;
     left: 30vw;
     right: 30vw;
+}
+
+.kahoot-button {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: white;
+    font-weight: bold;
+    text-align: left;
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+
+.kahoot-button .shape {
+    font-size: 50px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.kahoot-button .choice-text {
+    font-size: 32px;
+}
+
+@media (max-width: 768px) {
+    :host {
+        width: 100vw !important;
+        height: 100vh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    /* 2x2 grid layout with space at bottom */
+    #choice-area {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        grid-template-rows: 1fr 1fr !important;
+        width: 100% !important;
+        height: calc(100vh - 80px) !important;
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        gap: 8px !important;
+        padding: 8px !important;
+        box-sizing: border-box !important;
+    }
+
+    .kahoot-button,
+    .answer {
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 12px !important;
+        padding: 16px !important;
+        font-size: 20px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+    }
+
+    .kahoot-button .shape {
+        font-size: 140px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .kahoot-button .choice-text {
+        font-size: 18px !important;
+        line-height: 1.3 !important;
+    }
+
+    #histogram-container {
+        display: none !important;
+    }
+
+    .submit-button-container {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 80px !important;
+        padding: 12px !important;
+        box-sizing: border-box !important;
+        background-color: white !important;
+        border-top: 1px solid #e0e0e0 !important;
+    }
+
+    .submit-button-container button {
+        width: 100% !important;
+        height: 100% !important;
+        font-size: 20px !important;
+        font-weight: bold !important;
+    }
+
+    .choice-text {
+        display: none;
+    }
 }

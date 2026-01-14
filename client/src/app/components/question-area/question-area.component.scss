@@ -209,3 +209,10 @@ button.answer.selected {
     align-items: center;
     gap: 0.2rem;
 }
+
+@media (max-width: 768px) {
+    #question-timer-area,
+    #exit-button {
+        display: none;
+    }
+}

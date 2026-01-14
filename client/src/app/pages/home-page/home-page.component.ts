@@ -17,6 +17,8 @@ export class HomePageComponent {
     roomCode: string;
     password: string;
     input: string;
+    isLoadingGame: boolean = false;
+
     // Services are required to decouple logic
     // eslint-disable-next-line max-params
     constructor(
@@ -33,6 +35,10 @@ export class HomePageComponent {
             this.roomCode = queryParams.code;
             this.submitCode(this.roomCode);
         }
+    }
+
+    ngOnDestroy(): void {
+        this.isLoadingGame = false;
     }
 
     openAdminDialog(): void {
@@ -87,6 +93,7 @@ export class HomePageComponent {
 
         dialogRef.afterClosed().subscribe((result: string) => {
             if (result) {
+                this.isLoadingGame = true;
                 this.joinMatchService.validateUsername(result);
             }
         });

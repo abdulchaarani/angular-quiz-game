@@ -9,6 +9,7 @@ import { environment } from 'src/environments/environment';
 })
 export class JoinMatchService {
     matchRoomCode: string;
+
     constructor(
         private readonly matchRoomService: MatchRoomService,
         private readonly http: HttpClient,

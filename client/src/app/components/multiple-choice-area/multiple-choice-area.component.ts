@@ -13,6 +13,13 @@ import { MatchContextService } from '@app/services/question-context/question-con
 export class MultipleChoiceAreaComponent implements OnInit {
     selectedAnswers: Choice[];
 
+    buttonStyles = [
+        { color: '#e3223c', icon: 'favorite' },
+        { color: '#1668cf', icon: 'hexagon' },
+        { color: '#d99f00', icon: 'circle' },
+        { color: '#24870c', icon: 'square' },
+    ];
+
     constructor(
         public matchRoomService: MatchRoomService,
         public matchContextService: MatchContextService,
@@ -70,6 +77,13 @@ export class MultipleChoiceAreaComponent implements OnInit {
         return this.answerService.correctAnswer.includes(choice.text);
     }
 
+    getColor(index: number) {
+        return this.buttonStyles[index % this.buttonStyles.length].color;
+    }
+
+    getIcon(index: number) {
+        return this.buttonStyles[index % this.buttonStyles.length].icon;
+    }
     private resetStateForNewQuestion(): void {
         this.answerService.showFeedback = false;
         this.selectedAnswers = [];

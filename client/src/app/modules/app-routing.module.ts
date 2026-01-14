@@ -36,7 +36,7 @@ const routes: Routes = [
             },
         ],
     },
-    { path: 'host', component: MatchCreationPageComponent },
+    { path: 'host', canActivate: [adminLoginGuard], component: MatchCreationPageComponent },
     { path: 'match-room', canActivate: [matchLoginGuard], canDeactivate: [returnGuard], component: WaitPageComponent },
     { path: 'play-match', canActivate: [matchLoginGuard], canDeactivate: [returnGuard], component: QuestionAreaComponent },
     { path: 'results', canActivate: [matchLoginGuard], component: ResultsPageComponent },

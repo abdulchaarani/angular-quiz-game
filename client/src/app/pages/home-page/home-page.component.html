@@ -4,7 +4,9 @@
         <h1 class="header-item">Hoot Hoot</h1>
     </div>
 
-    <div class="match-buttons">
+    <app-pulse-loader *ngIf="this.isLoadingGame"></app-pulse-loader>
+
+    <div class="match-buttons" *ngIf="!this.isLoadingGame">
         <button mat-raised-button (click)="openJoinDialog()" color="primary" class="match-button" id="join-button">
             <mat-icon>play_circle</mat-icon>
             Joindre une partie
@@ -15,13 +17,15 @@
         </button>
     </div>
 
-    <button mat-raised-button color="basic" (click)="openAdminDialog()" class="match-button" id="admin-button">Administrer les jeux</button>
+    <button mat-raised-button color="basic" (click)="openAdminDialog()" class="match-button" id="admin-button" *ngIf="!this.isLoadingGame">
+        Administrer les jeux
+    </button>
 
-    <footer class="footer-container">
+    <!-- <footer class="footer-container">
         <h4 class="team-name">Équipe 305:</h4>
         <p>
             <span>Ikram Arroud</span>, <span>Nada Benelfellah</span>, <span>Victoria-Mae Carrière</span>, <span>Abdul-Wahab Chaarani</span>,
             <span>Hiba Chaarani</span>, <span>Adam Kassi-Lahlou</span>
         </p>
-    </footer>
+    </footer> -->
 </div>

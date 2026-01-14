@@ -4,9 +4,11 @@
 
 export const environment = {
     production: false,
-    serverUrl: 'http://localhost:3000/api',
-    serverUrlWithoutApi: 'http://localhost:3000/',
+    serverUrl: 'http://192.168.2.41:3000/api',
+    serverUrlWithoutApi: 'http://192.168.2.41:3000/',
     questionBankEndpoint: 'questions',
+    hostUrl: 'http://192.168.2.41',
+    hostPort: '4200',
 };
 
 /*

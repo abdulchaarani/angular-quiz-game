@@ -2,13 +2,15 @@
     <button
         mat-raised-button
         *ngFor="let choice of matchRoomService.currentQuestion.choices; let i = index"
-        class="answer"
+        class="answer kahoot-button"
+        [style.background-color]="getColor(i)"
         [class.selected]="isSelected(choice) && !answerService.showFeedback"
         [class.correct]="answerService.showFeedback && isCorrectAnswer(choice)"
         [class.incorrect]="answerService.showFeedback && !isCorrectAnswer(choice) && isSelected(choice)"
         (click)="selectChoice(choice)"
     >
-        <p>{{ i + 1 }}. {{ choice.text }}</p>
+        <i class="material-icons shape">{{ getIcon(i) }}</i>
+        <span class="choice-text">{{ choice.text }}</span>
     </button>
 </div>
 <div id="histogram-container" *ngIf="!matchRoomService.isCooldown && matchContextService.getContext() === contextOptions.HostView">

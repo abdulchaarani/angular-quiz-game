@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
 <app-alert #panicAlert></app-alert>
-<app-chat></app-chat>
+<!-- <app-chat></app-chat> -->
 <div id="main-container">
     <div id="question-area">
         <div id="question-timer-area">
@@ -114,9 +114,9 @@
             </button>
         </div>
     </div>
-    <button mat-raised-button class="exit-button" color="primary" routerLink="/home" (click)="quitGame()">
+    <!-- <button mat-raised-button class="exit-button" color="primary" routerLink="/home" (click)="quitGame()">
         <mat-icon class="material-icons">logout</mat-icon>
         <p>QUITTER</p>
-    </button>
+    </button> -->
 </div>
-<app-players-list [players]="this.matchRoomService.players" *ngIf="context !== matchContext.TestPage"></app-players-list>
+<!-- <app-players-list [players]="this.matchRoomService.players" *ngIf="context !== matchContext.TestPage"></app-players-list> -->

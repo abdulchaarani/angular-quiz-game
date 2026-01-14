@@ -53,3 +53,9 @@
     text-align: left;
     gap: 1rem;
 }
+
+@media (max-width: 600px) {
+    .match-button {
+        width: 70vw;
+    }
+}
